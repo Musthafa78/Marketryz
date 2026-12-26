@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { @apply bg-white text-ink font-sans antialiased; }
+::selection { background: #2563eb22; }
+:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-wrap px-5 sm:px-8; }
+  .section { @apply py-20 lg:py-28; }
+  .eyebrow { @apply text-[13px] font-semibold text-brand; }
+  .h1 { @apply text-[2.6rem] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[4.1rem]; }
+  .h2 { @apply text-3xl font-bold leading-[1.12] tracking-[-0.028em] sm:text-[2.75rem]; }
+  .h3 { @apply text-lg font-bold tracking-[-0.01em]; }
+  .lead { @apply text-lg leading-relaxed text-muted; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors duration-200 disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-navy; }
+  .btn-ghost { @apply btn border border-line bg-white text-ink hover:border-ink; }
+  .tlink { @apply inline-flex items-center gap-1.5 text-sm font-semibold text-brand [&_svg]:transition-transform hover:[&_svg]:translate-x-1; }
+  .panel { @apply rounded-lg border border-line bg-white; }
+  .field { @apply mt-1.5 w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 aria-[invalid=true]:border-red-500; }
+  .label { @apply block text-sm font-semibold; }
+  .chip { @apply rounded-md border border-line px-3 py-1.5 text-[13px] font-medium text-muted transition-colors hover:border-ink hover:text-ink aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white; }
+}
+
+.marquee { animation: marquee 48s linear infinite; }
+.marquee-box:hover .marquee, .marquee-box:focus-within .marquee { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.flow { stroke-dasharray: 5 7; animation: flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.skeleton { @apply animate-pulse rounded-md bg-mist; }
+/* service tile icon motion */
+.tile:hover .tile-icon { transform: translateY(-3px) rotate(-6deg); }
+.tile-icon { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.tile-icon svg * { stroke-dasharray: 80; }
+.tile:hover .tile-icon svg * { animation: draw .9s ease both; }
+@keyframes draw { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media print { header, footer, .no-print { display: none !important; } }
